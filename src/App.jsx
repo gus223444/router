@@ -1,34 +1,27 @@
-import './App.css'
-import { Routes, Route, NavLink } from 'react-router-dom'
-import About from './pages/About'
-import NotFound from './pages/NotFound'
-import AboutDetail from './pages/AboutDetail'
-import Company from './pages/Company'
-import Home from './pages/Home'
-import Contact from './pages/Contact'
-import CompanyDetail from './pages/CompanyDetail'
+import './App.scss'
+import { Routes, Route } from 'react-router'
+import Header from './assets/components/Header'
+import CartPage from './assets/pages/CartPage'
+import DetailPage from './assets/pages/DetailPage'
+import DonePage from './assets/pages/DonePage'
+import MenuPage from './assets/pages/MenuPage'
+import NotFound from './assets/pages/NotFound'
 
 function App() {
 
   return (
-    <div>
-      <h1>라우터 실습</h1>
-      <nav className="nav">
-        <NavLink to="/">홈</NavLink>
-        <NavLink to="/about">소개</NavLink>
-        <NavLink to="/company">회사</NavLink>
-        <NavLink to='/contact'>연락처</NavLink>
-      </nav>
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/about' element={<About />} />
-        <Route path='/about/:id' element={<AboutDetail />} />
-        <Route path='/company' element={<Company />} />
-        <Route path='/company/:id' element={<CompanyDetail />} />
-        <Route path='/contact' element={<Contact />} />
-        <Route path='*' element={<NotFound />} className='abc' />
-      </Routes>
-    </div>
+    <>
+      <Header />
+      <main className='content'>
+        <Routes>
+          <Route path='/' element={<MenuPage/>}/>
+          <Route path='/menu/:id' element={<DetailPage/>}/>
+          <Route path='/cart' element={<CartPage/>}/>
+          <Route path='/done' element={<DonePage/>}/>
+          <Route path='*' element={<NotFound/>}/>
+        </Routes>
+      </main>
+    </>
   )
 }
 
