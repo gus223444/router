@@ -9,7 +9,7 @@ const MenuPage = () => {
         console.log(c);
         
         if (c === '전체') { 
-            searchParams({})
+            setSearchParams({})
         } else {
             setSearchParams({ category: c })
         }
