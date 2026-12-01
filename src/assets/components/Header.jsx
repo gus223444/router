@@ -1,18 +1,20 @@
 import React from 'react'
 import { Link, NavLink } from 'react-router'
 
-const Header = () => {
+const Header = ({ cartCount }) => {
     return (
         <header className='header'>
             <h1 className='logo'>
-                <Link to='/'>
+                <Link to="/">
                     🍔 오늘의 버거
                 </Link>
             </h1>
             <nav className="nav">
-                <NavLink to='/' end>메뉴</NavLink>
-                <NavLink to='/cart'>장바구니
-                    <span className="badge">1</span>
+                <NavLink to="/" end>메뉴</NavLink>
+                <NavLink to="/cart">장바구니
+                    <span className="badge">
+                        {cartCount}
+                    </span>
                 </NavLink>
             </nav>
         </header>

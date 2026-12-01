@@ -1,11 +1,23 @@
 import React, { useState } from 'react'
 import { menus, categories } from '../data/menus'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 
 const MenuPage = () => {
-    const [category, setCategory] = useState('전체')
-    const showMenus=
-    category=='전체'? menus: menus.filter((m)=>m.category==category)
+    const [searchParams, setSearchParams] = useSearchParams()
+    const category = searchParams.get('category') || '전체'
+    const selectCategory = (c) => {
+        console.log(c);
+        
+        if (c === '전체') { 
+            searchParams({})
+        } else {
+            setSearchParams({ category: c })
+        }
+    }
+
+    const showMenus =
+        category == '전체' ? menus : menus.filter((m) => m.category == category)
+
     return (
         <div>
             <h2 className="page-title">메뉴를 골라주세요</h2>
@@ -17,19 +29,19 @@ const MenuPage = () => {
                     <button
                         key={c}
                         className={c === category ? "tab active" : "tab"}
-                        onClick={() => setCategory(c)}
+                        onClick={() => selectCategory(c)}
                     >{c}</button>
                 ))}
             </div>
             <ul className="menu-grid">
-                {showMenus.map((m)=>(
-                    <li key={m.id}>
+                {showMenus.map((m) => (
+                    <li key={m.id} className='menu-card'>
                         <Link to={`/menu/${m.id}`}>
-                        <p className="image" 
-                        style={{backgroundColor:m.color}}>
-                        {m.emoji}</p>
-                        <h3 className="name">{m.name}</h3>
-                        <p className="price">{m.price.toLocaleString()}원</p>
+                            <p className="image"
+                                style={{ backgroundColor: m.color }}>
+                                {m.emoji}</p>
+                            <h3 className="name">{m.name}</h3>
+                            <p className="price">{m.price.toLocaleString()}원</p>
                         </Link>
                     </li>
                 ))}
