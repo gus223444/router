@@ -53,14 +53,16 @@ const CartPage = ({ cart, onClear, onChangeCount, onRemove }: CartPageProps) => 
                                     {item.price.toLocaleString()}원
                                 </p>
                                 <div className="qty small">
-                                    <button onClick={()=>onChangeCount(item.id,-1)}>-</button>
+                                    <button onClick={() => onChangeCount(item.id, -1)}>-</button>
                                     <span>{item.count}</span>
-                                    <button onClick={()=>onChangeCount(item.id,1)}>+</button>
+                                    <button onClick={() => onChangeCount(item.id, 1)}>+</button>
                                 </div>
                             </div>
                             <p className="item-price">
                                 {(item.price * item.count).toLocaleString()}원
                             </p>
+                            <button className='remove-btn' onClick={() => onRemove(item.id)}
+                                aria-label='빼기'>X</button>
                         </li>
                     ))}
                 </ul>
