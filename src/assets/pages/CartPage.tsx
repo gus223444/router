@@ -1,20 +1,25 @@
-import React from 'react'
-import { Link,useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import type { CartItem } from '../../type'
 
-const CartPage = ({ cart,onClear }) => {
+type CartPageProps = {
+    cart: CartItem[]
+    onClear: () => void
+}
 
-const navigate=useNavigate()
+const CartPage = ({ cart, onClear }: CartPageProps) => {
+
+    const navigate = useNavigate()
 
     const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
 
-    const totalPrice = cart.reduce((sum, item) => 
+    const totalPrice = cart.reduce((sum, item) =>
         sum + item.price * item.count, 0)
 
-    const handleOrder=()=>{
-        navigate('/done',{
-            state:{
-                count:totalCount,
-                total:totalPrice
+    const handleOrder = () => {
+        navigate('/done', {
+            state: {
+                count: totalCount,
+                total: totalPrice
             }
         })
         onClear()
@@ -37,13 +42,13 @@ const navigate=useNavigate()
                 <ul className="cart-list">
                     {cart.map((item) => (
                         <li className='cart-item' key={item.id}>
-                            <p className="thumb" 
-                            style={{ backgroundColor: item.color }}>
+                            <p className="thumb"
+                                style={{ backgroundColor: item.color }}>
                                 {item.emoji}</p>
                             <div className="info">
                                 <h2 className="name">{item.name}</h2>
                                 <p className="option">
-                                    {item.price.toLocaleString()}원 X 
+                                    {item.price.toLocaleString()}원 X
                                     {item.count}개</p>
                             </div>
                             <p className="item-price">

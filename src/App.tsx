@@ -7,11 +7,12 @@ import MenuPage from './assets/pages/MenuPage'
 import NotFound from './assets/pages/NotFound'
 import { useState } from 'react'
 import Layout from './assets/components/Layout'
+import type { CartItem,Menu } from './type'
 
 function App() {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState<CartItem[]>([])
 
-  const addToCart = (menu, count) => {
+  const addToCart = (menu:Menu, count:number) => {
 
     const found = cart.find((item) => item.id == menu.id)
 
