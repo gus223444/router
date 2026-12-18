@@ -3,10 +3,12 @@ import type { CartItem } from '../../type'
 
 type CartPageProps = {
     cart: CartItem[]
+    onChangeCount: (id: number, delta: 1 | -1) => void
+    onRemove: (id: number) => void
     onClear: () => void
 }
 
-const CartPage = ({ cart, onClear }: CartPageProps) => {
+const CartPage = ({ cart, onClear, onChangeCount, onRemove }: CartPageProps) => {
 
     const navigate = useNavigate()
 
@@ -48,8 +50,13 @@ const CartPage = ({ cart, onClear }: CartPageProps) => {
                             <div className="info">
                                 <h2 className="name">{item.name}</h2>
                                 <p className="option">
-                                    {item.price.toLocaleString()}원 X
-                                    {item.count}개</p>
+                                    {item.price.toLocaleString()}원
+                                </p>
+                                <div className="qty small">
+                                    <button onClick={()=>onChangeCount(item.id,-1)}>-</button>
+                                    <span>{item.count}</span>
+                                    <button onClick={()=>onChangeCount(item.id,1)}>+</button>
+                                </div>
                             </div>
                             <p className="item-price">
                                 {(item.price * item.count).toLocaleString()}원
