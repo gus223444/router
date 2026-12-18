@@ -1,20 +1,27 @@
-import React from 'react'
-import { Link,useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import type { CartItem } from '../../type'
 
-const CartPage = ({ cart,onClear }) => {
+type CartPageProps = {
+    cart: CartItem[]
+    onChangeCount: (id: number, delta: 1 | -1) => void
+    onRemove: (id: number) => void
+    onClear: () => void
+}
 
-const navigate=useNavigate()
+const CartPage = ({ cart, onClear, onChangeCount, onRemove }: CartPageProps) => {
+
+    const navigate = useNavigate()
 
     const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
 
-    const totalPrice = cart.reduce((sum, item) => 
+    const totalPrice = cart.reduce((sum, item) =>
         sum + item.price * item.count, 0)
 
-    const handleOrder=()=>{
-        navigate('/done',{
-            state:{
-                count:totalCount,
-                total:totalPrice
+    const handleOrder = () => {
+        navigate('/done', {
+            state: {
+                count: totalCount,
+                total: totalPrice
             }
         })
         onClear()
@@ -37,18 +44,25 @@ const navigate=useNavigate()
                 <ul className="cart-list">
                     {cart.map((item) => (
                         <li className='cart-item' key={item.id}>
-                            <p className="thumb" 
-                            style={{ backgroundColor: item.color }}>
+                            <p className="thumb"
+                                style={{ backgroundColor: item.color }}>
                                 {item.emoji}</p>
                             <div className="info">
                                 <h2 className="name">{item.name}</h2>
                                 <p className="option">
-                                    {item.price.toLocaleString()}원 X 
-                                    {item.count}개</p>
+                                    {item.price.toLocaleString()}원
+                                </p>
+                                <div className="qty small">
+                                    <button onClick={() => onChangeCount(item.id, -1)}>-</button>
+                                    <span>{item.count}</span>
+                                    <button onClick={() => onChangeCount(item.id, 1)}>+</button>
+                                </div>
                             </div>
                             <p className="item-price">
                                 {(item.price * item.count).toLocaleString()}원
                             </p>
+                            <button className='remove-btn' onClick={() => onRemove(item.id)}
+                                aria-label='빼기'>X</button>
                         </li>
                     ))}
                 </ul>

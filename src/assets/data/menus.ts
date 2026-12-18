@@ -1,8 +1,10 @@
-// 카테고리 탭에 보여 줄 이름 ("전체"는 모든 메뉴)
-export const categories = ["전체", "햄버거", "음료수", "커피", "사이드·디저트"];
+import type { Menu, Tab } from '../../type' // ✅ Tab 추가
+
+export const categories: Tab[] = ["전체", "햄버거", "음료수", "커피", "사이드·디저트"]; // ✅ string[] → Tab[]
+
 
 // category는 위 categories 중 하나예요
-export const menus = [
+export const menus: Menu[] = [
     { id: 1, name: "불고기버거", category: "햄버거", price: 4500, emoji: "🍔", color: "#FDF2E9", desc: "햄버거의 기본인 불고기버거예요." },
     { id: 2, name: "치즈버거", category: "햄버거", price: 5500, emoji: "🍔", color: "#ECFDF5", desc: "치즈의 풍미가 가득한 치즈버거예요." },
     { id: 3, name: "치킨버거", category: "햄버거", price: 5500, emoji: "🍔", color: "#F1F5F9", desc: "바삭한 치킨이 들어간 치킨버거예요." },
